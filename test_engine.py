@@ -98,7 +98,6 @@ class TestHelpers(unittest.TestCase):
         self.assertFalse(is_promotion_rank("b", 1))
         self.assertTrue(is_promotion_rank("b", 0))
 
-
 class TestBoardSetup(unittest.TestCase):
     def test_chess_board_shape(self):
         b = chess_board()
@@ -122,11 +121,8 @@ class TestBoardSetup(unittest.TestCase):
 
     def test_black_pawns_rank(self):
         b = chess_board()
-        # NOTE: your current code overwrites rank 6 with white pawns,
-        # so this test is EXPECTED TO FAIL right now.
         # A correct board would be ["p"]*8 here.
         self.assertEqual(b[6], ["p"]*8)
-
 
 class TestPawnMoves(unittest.TestCase):
     def test_white_pawn_forward_and_double(self):
@@ -205,7 +201,6 @@ class TestKnightMoves(unittest.TestCase):
         # Wait, careful: (4,4)->(6,5) is (df=+2,dr=+1)
         self.assertNotIn(((4,4),(6,5)), moves)
 
-
 class TestSlidingMoves(unittest.TestCase):
     def test_bishop_slides_until_block(self):
         b = [[EMPTY]*8 for _ in range(8)]
@@ -257,7 +252,6 @@ class TestSlidingMoves(unittest.TestCase):
         for mv in b_moves:
             self.assertIn(mv, q_moves)
 
-
 class TestKingMoves(unittest.TestCase):
     def test_king_single_step(self):
         b = [[EMPTY]*8 for _ in range(8)]
@@ -284,7 +278,6 @@ class TestKingMoves(unittest.TestCase):
         b[5][5] = "q"  # enemy
         moves = gen_king(b, 4, 4, 'w')
         self.assertIn(((4,4),(5,5)), moves)
-
 
 class TestDispatcher(unittest.TestCase):
     def test_dispatcher_calls_correct_generator(self):
@@ -815,7 +808,6 @@ class TestEvaluation(unittest.TestCase):
         self.place(b, 0, 0, 'Q')
         self.place(b, 7, 7, 'q')  # same piece for black
         self.assertEqual(evaluate_material(b), 0)
-
 
 class TestGreedyAI(unittest.TestCase):
     def empty(self):
